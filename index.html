@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><title>Night Melody Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="permissionGate" class="gate">
+  <div class="gate-disc"><span>NM</span></div>
+  <div class="wordmark">NIGHT MELODY <small>PRO AUDIO EXPERIENCE</small></div>
+  <h1>موسیقی تو، دنیای تو</h1>
+  <p>برای افزودن موسیقی، انتخابگر امن فایل اندروید باز می‌شود. فقط فایل‌هایی که خودت انتخاب می‌کنی به کتابخانه اضافه می‌شوند؛ نیازی به دسترسی کامل حافظه نیست.</p>
+  <button id="grantAccess" class="primary">انتخاب آهنگ‌ها و ساخت کتابخانه</button>
+  <button id="chooseFilesFirst" class="quiet">فعلاً وارد کتابخانه شو</button>
+  <small id="permissionHint">هیچ فایلی بدون انتخاب یا اجازه شما خوانده نمی‌شود.</small>
+</div>
+
+<div class="app" id="app" hidden>
+<header class="topbar">
+ <button class="round" id="settingsBtn">⚙</button>
+ <div class="logo">NIGHT MELODY <small>PRO AUDIO PLAYER</small></div>
+ <button class="round" id="topAdd">＋</button>
+</header>
+
+<main id="libraryPage" class="page active">
+ <section class="library">
+  <div class="searchline"><label class="search"><span>⌕</span><input id="search" placeholder="جستجوی آهنگ، خواننده، آلبوم..."></label><button class="round" id="filterBtn">☷</button></div>
+  <div class="tiles">
+   <button class="tile pink" data-view="favorites"><b>♥</b><span>پسندیده‌ها</span></button>
+   <button class="tile teal" data-view="playlists"><b>▤</b><span>فهرست‌های پخش</span></button>
+   <button class="tile purple" data-view="recent"><b>◷</b><span>اخیراً پخش‌شده</span></button>
+  </div>
+  <nav class="tabs" id="tabs">
+   <button class="selected" data-tab="songs">آهنگ‌ها</button><button data-tab="videos">ویدئوها</button><button data-tab="artists">هنرمندان</button><button data-tab="albums">آلبوم‌ها</button><button data-tab="folders">پوشه‌ها</button>
+  </nav>
+  <div class="section-head"><strong id="listTitle">همه آهنگ‌ها</strong><div><button id="sortBtn">↕</button><button id="scanBtn">⟳</button><button id="playAll">▶</button></div></div>
+  <div id="trackList" class="track-list"><div class="empty">کتابخانه هنوز خالی است.<br>اسکن موسیقی یا افزودن فایل را انتخاب کن.</div></div>
+  <div class="add-actions"><button class="outline" id="addAudio">＋ افزودن فایل صوتی</button><button class="outline" id="folderAudio">＋ افزودن پوشه موسیقی</button><button class="outline" id="newPlaylist">＋ ساخت پلی‌لیست</button></div>
+  <input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.opus,.mid,.amr" multiple hidden>
+  <input id="folderFiles" type="file" accept="audio/*" webkitdirectory directory multiple hidden>
+ </section>
+</main>
+
+<main id="playerPage" class="page">
+ <section class="player">
+  <div class="player-head"><button class="round" id="playerBack">⌄</button><span>در حال پخش</span><button class="round" id="playerMore">⋮</button></div>
+  <div class="turntable">
+   <div class="vinyl" id="vinyl"><div class="grooves"></div><img id="recordArt" alt=""><span class="spindle"></span></div>
+   <div class="tonearm" id="tonearm"><i></i></div>
+  </div>
+  <div class="track-info"><button id="favoriteBtn">☆</button><div><h1 id="currentTitle">آهنگی انتخاب نشده</h1><p id="currentArtist">Night Melody</p><small id="currentAlbum">آلبوم</small></div></div>
+  <div class="progress"><input id="seek" type="range" min="0" max="1000" value="0"><div><span id="elapsed">00:00</span><span id="duration">00:00</span></div></div>
+  <div class="transport"><button id="shuffleBtn">⤨</button><button id="prevBtn">|◀</button><button class="play-main" id="playBtn">▶</button><button id="nextBtn">▶|</button><button id="repeatBtn">⟳</button></div>
+  <div class="player-actions"><button id="eqOpen">♫ اکولایزر</button><button id="lyricsOpen">متن آهنگ</button><button id="sleepOpen">تایمر خواب</button></div>
+ </section>
+</main>
+
+<main id="playlistsPage" class="page">
+ <section class="library"><div class="page-heading"><button class="round" id="playlistBack">‹</button><h2>فهرست‌های پخش من</h2><button class="round" id="playlistCreate">＋</button></div><div id="playlistList"></div></section>
+</main>
+
+<main id="eqPage" class="page">
+ <section class="library"><div class="page-heading"><button class="round" id="eqBack">‹</button><h2>اکولایزر حرفه‌ای</h2></div>
+ <div class="panel"><div class="panel-head"><b>اکولایزر ۱۰ بانده</b><select id="preset"><option value="Flat">طبیعی</option><option value="Bass">تقویت بیس</option><option value="Rock">راک</option><option value="Pop">پاپ</option><option value="Jazz">جاز</option><option value="Classical">کلاسیک</option><option value="Vocal">صدای خواننده</option><option value="Maddahi">مداحی</option><option value="Quran">تلاوت</option><option value="Nasheed">سرود و نعت</option></select></div><div class="bands" id="bands"></div><button class="outline full" id="saveEq">ذخیره تنظیمات اکولایزر</button></div>
+ <div class="panel"><b>پردازش صدا</b><div class="sliders"><label>تقویت بیس<input id="bass" type="range" min="0" max="12" value="0"></label><label>فرکانس‌های زیر<input id="treble" type="range" min="-12" max="12" value="0"></label><label>تعادل چپ و راست<input id="balance" type="range" min="-1" max="1" step=".05" value="0"></label><label>بلندی صدا<input id="volume" type="range" min="0" max="100" value="85"></label></div></div>
+ <p class="muted">کیفیت و فرمت قابل پخش به رمزگشاهای Android و WebView دستگاه وابسته است. اکولایزر نرم‌افزاری فقط روی صدای عبوری از این پلیر اعمال می‌شود.</p>
+ </section>
+</main>
+
+<div class="mini" id="mini"><button id="miniPlay">▶</button><button id="miniNext">▶|</button><div id="miniOpen"><b id="miniTitle">Night Melody</b><small id="miniArtist">کتابخانه موسیقی</small></div><img id="miniArt" alt=""><i id="miniBar"></i></div>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body></html>
